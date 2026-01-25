@@ -20,9 +20,11 @@ class _HomePageState extends State<HomePage> {
          // logout button
          IconButton(onPressed: (){
             context.read<AuthCubit>().logout();
-    }, icon: Icon(Icons.logout)),
-
+         }, icon: Icon(Icons.logout)),
        ],
+      ),
+      // DRAWER
+      drawer: Drawer(
 
       ),
     );

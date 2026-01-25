@@ -39,6 +39,7 @@ class _LoginPageState extends State<LoginPage> {
   void dispose(){
     emailController.dispose();
     pwController.dispose();
+    super.dispose();
   }
 
   @override

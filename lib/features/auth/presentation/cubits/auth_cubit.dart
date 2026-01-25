@@ -32,6 +32,8 @@ class AuthCubit extends Cubit<AuthState> {
 
    // login with email+pass
   Future<void>login(String email, String pw) async{
+    emit(AuthLoading()); // 🔥 ADD THIS
+
     try{
    final user = await authRepo.loginWithEmailPassword(email, pw);
      if(user!=null){
@@ -48,6 +50,8 @@ class AuthCubit extends Cubit<AuthState> {
 
   // register with email+pw
   Future<void>register(String name, String email, String pw) async{
+    emit(AuthLoading()); // 🔥 ADD THIS
+
     try{
       final user = await authRepo.registerWithEmailPassword(name,email, pw);
       if(user!=null){

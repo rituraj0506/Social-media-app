@@ -20,35 +20,41 @@ class _RegisterPageState extends State<RegisterPage> {
   final confirmPwController = TextEditingController();
 
 
-  Future<void>register() async{
-    final String email = emailController.text;
-    final String pw =  pwController.text;
-    final String name = nameController.text;
-    final String cfpw = confirmPwController.text;
+  void register()  {
+    final email = emailController.text.trim();
+    final pw = pwController.text.trim();
+    final name = nameController.text.trim();
+    final cfpw = confirmPwController.text.trim();
 
     final authCubit = context.read<AuthCubit>();
 
-    if(name.isNotEmpty && pw.isNotEmpty&& email.isNotEmpty & cfpw.isNotEmpty){
-      if(pw==cfpw){
+    if (name.isNotEmpty &&
+        email.isNotEmpty &&
+        pw.isNotEmpty &&
+        cfpw.isNotEmpty) {
+      if (pw == cfpw) {
         authCubit.register(name, email, pw);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Password and confirm password do not match")),
+        );
       }
-      else{
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content : Text("password and confirm password not match")));
-      }
-    }
-    else{
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content : Text("please Enter All ")));
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please fill all fields")),
+      );
     }
   }
 
    @override
-  void dispose(){
-    super.dispose();
-    nameController.dispose();
-    pwController.dispose();
-    emailController.dispose();
-    confirmPwController.dispose();
-  }
+   @override
+   void dispose() {
+     nameController.dispose();
+     pwController.dispose();
+     emailController.dispose();
+     confirmPwController.dispose();
+     super.dispose();
+   }
 
 
   @override
