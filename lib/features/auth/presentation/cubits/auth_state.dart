@@ -1,7 +1,5 @@
  /*
-
  Auth States
-
   */
 
  import 'package:social_media_app/features/auth/domain/entities/app_user.dart';
@@ -24,7 +22,7 @@ abstract class AuthState {}
 
 // unauthenticated
 
- class Unauthenticated extends AuthState{
+ class  Unauthenticated extends AuthState{
 
  }
 
@@ -32,7 +30,7 @@ abstract class AuthState {}
 
  class AuthError extends AuthState{
   final String message;
-  AuthError(this.message); 
+  AuthError(this.message);
  }
 
 
